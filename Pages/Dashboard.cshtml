@@ -1,0 +1,51 @@
+﻿@page
+@model CurePaymentCalculator.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h1>Dashboard</h1>
+
+<div class="alert alert-info" role="status">
+    Total cases: <strong id="caseCount">Loading...</strong><br />
+    Total cure payments: <strong id="cureTotal">Loading...</strong>
+</div>
+
+<h2>5 Most Recent Paydays</h2>
+<ul id="recentCases" class="list-group"></ul>
+
+@section Scripts {
+    <script>
+        //Format numbers as dollars
+        const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+        async function loadCases() {
+            try {
+                const res = await fetch('/api/cases');
+                if (!res.ok) throw new Error('Network response was not ok');
+                const cases = await res.json();
+
+                //Display the totals
+                const total = cases.reduce((sum, c) => sum + c.curePayment, 0);
+                document.getElementById('caseCount').textContent = cases.length;
+                document.getElementById('cureTotal').textContent = money.format(total);
+
+                //Show the 5 most recent cases
+                const list = document.getElementById('recentCases');
+                cases.slice(0, 5).forEach(c => {
+                    const li = document.createElement('li');
+                    const payday = c.payday.substring(0, 10);
+                    li.textContent = `${c.employeeName} - payday ${payday} - ${money.format(c.curePayment)}`;
+                    li.className = 'list-group-item';
+                    list.appendChild(li);
+                });
+            }
+            catch (err) {
+                console.error(err);
+                document.getElementById('caseCount').textContent = 'Error loading cases';
+                document.getElementById('cureTotal').textContent = 'Error loading cases';
+            }
+        }
+
+        loadCases();
+    </script>
+}

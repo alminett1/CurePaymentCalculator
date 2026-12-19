@@ -1,0 +1,41 @@
+﻿@model IEnumerable<CurePaymentCalculator.Models.CureCase>
+@inject CurePaymentCalculator.Services.InterestCalculator Calculator
+@{
+    ViewData["Title"] = "Cases";
+}
+<h1>Underpayment Cases</h1>
+<p><a asp-action="Create" class="btn btn-primary">New Case</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Employee</th>
+            <th scope="col">Classification</th>
+            <th scope="col">Payday</th>
+            <th scope="col">Days Late</th>
+            <th scope="col">Underpayment</th>
+            <th scope="col">Interest</th>
+            <th scope="col">Cure Payment</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.EmployeeName</td>
+                <td>@c.Classification</td>
+                <td>@c.Payday.ToShortDateString()</td>
+                <td>@c.DaysLate</td>
+                <td>@c.Underpayment.ToString("C")</td>
+                <td>@Calculator.GetInterest(c).ToString("C")</td>
+                <td>@Calculator.GetCurePayment(c).ToString("C")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@c.Id" aria-label="View case for @c.EmployeeName">View</a> |
+                    <a asp-action="Edit" asp-route-id="@c.Id" aria-label="Edit case for @c.EmployeeName">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@c.Id" aria-label="Delete case for @c.EmployeeName">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

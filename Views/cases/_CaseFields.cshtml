@@ -1,0 +1,43 @@
+﻿@model CurePaymentCalculator.Models.CureCase
+
+<div class="mb-3">
+    <label asp-for="EmployeeName" class="form-label"></label>
+    <input asp-for="EmployeeName" class="form-control" />
+    <span asp-validation-for="EmployeeName" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Classification" class="form-label"></label>
+    <input asp-for="Classification" class="form-control" />
+    <span asp-validation-for="Classification" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="RequiredRate" class="form-label"></label>
+    <input asp-for="RequiredRate" type="number" step="0.01" class="form-control" />
+    <span asp-validation-for="RequiredRate" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="PaidRate" class="form-label"></label>
+    <input asp-for="PaidRate" type="number" step="0.01" class="form-control" />
+    <span asp-validation-for="PaidRate" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="HoursWorked" class="form-label"></label>
+    <input asp-for="HoursWorked" type="number" step="0.25" class="form-control" />
+    <span asp-validation-for="HoursWorked" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Payday" class="form-label"></label>
+    <input asp-for="Payday" class="form-control" />
+    <span asp-validation-for="Payday" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="CurePaymentDate" class="form-label"></label>
+    <input asp-for="CurePaymentDate" class="form-control" />
+    <span asp-validation-for="CurePaymentDate" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label for="payStub" class="form-label">Pay Stub Image (optional)</label>
+    <input type="file" id="payStub" name="payStub" accept=".jpg,.jpeg,.png" class="form-control" aria-describedby="payStubHelp" />
+    <div id="payStubHelp" class="form-text">.jpg or .png, less than 2 MB. When editing, leave blank to keep the current image.</div>
+    @Html.ValidationMessage("payStub", new { @class = "text-danger" })
+</div>

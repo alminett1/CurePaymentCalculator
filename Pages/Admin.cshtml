@@ -1,0 +1,41 @@
+﻿@page
+@model CurePaymentCalculator.Pages.AdminModel
+@{
+    ViewData["Title"] = "Admin";
+}
+<h1>Admin Area</h1>
+<p>Welcome, @User.Identity?.Name!</p>
+
+<h2>Cure Payments by Employee</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Employee</th>
+            <th scope="col">Cases</th>
+            <th scope="col">Underpayment</th>
+            <th scope="col">Interest</th>
+            <th scope="col">Cure Payment</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model.Totals)
+        {
+            <tr>
+                <td>@t.Employee</td>
+                <td>@t.Cases</td>
+                <td>@t.Underpayment.ToString("C")</td>
+                <td>@t.Interest.ToString("C")</td>
+                <td>@((t.Underpayment + t.Interest).ToString("C"))</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <th scope="row">Total</th>
+            <td><strong>@Model.Totals.Sum(t => t.Cases)</strong></td>
+            <td><strong>@Model.Totals.Sum(t => t.Underpayment).ToString("C")</strong></td>
+            <td><strong>@Model.Totals.Sum(t => t.Interest).ToString("C")</strong></td>
+            <td><strong>@Model.Totals.Sum(t => t.Underpayment + t.Interest).ToString("C")</strong></td>
+        </tr>
+    </tfoot>
+</table>

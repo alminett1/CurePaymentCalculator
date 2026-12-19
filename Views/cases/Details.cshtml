@@ -1,0 +1,69 @@
+﻿@model CurePaymentCalculator.Models.CureCase
+@inject CurePaymentCalculator.Services.InterestCalculator Calculator
+@inject Microsoft.Extensions.Options.IOptions<CurePaymentCalculator.Options.SiteOptions> Site
+@{
+    ViewData["Title"] = "Case Details";
+}
+<h1>Case Details</h1>
+<dl class="row">
+    <dt class="col-sm-3">Employee Name</dt>
+    <dd class="col-sm-9">@Model.EmployeeName</dd>
+    <dt class="col-sm-3">Classification</dt>
+    <dd class="col-sm-9">@Model.Classification</dd>
+    <dt class="col-sm-3">Required Rate</dt>
+    <dd class="col-sm-9">@Model.RequiredRate.ToString("C")</dd>
+    <dt class="col-sm-3">Paid Rate</dt>
+    <dd class="col-sm-9">@Model.PaidRate.ToString("C")</dd>
+    <dt class="col-sm-3">Hours Worked</dt>
+    <dd class="col-sm-9">@Model.HoursWorked</dd>
+    <dt class="col-sm-3">Payday</dt>
+    <dd class="col-sm-9">@Model.Payday.ToShortDateString()</dd>
+    <dt class="col-sm-3">Cure Payment Date</dt>
+    <dd class="col-sm-9">@Model.CurePaymentDate.ToShortDateString()</dd>
+    <dt class="col-sm-3">Days Late</dt>
+    <dd class="col-sm-9">@Model.DaysLate</dd>
+    <dt class="col-sm-3">Underpayment</dt>
+    <dd class="col-sm-9">@Model.Underpayment.ToString("C")</dd>
+    <dt class="col-sm-3">Interest</dt>
+    <dd class="col-sm-9">@Calculator.GetInterest(Model).ToString("C")</dd>
+    <dt class="col-sm-3">Total Cure Payment</dt>
+    <dd class="col-sm-9"><strong>@Calculator.GetCurePayment(Model).ToString("C")</strong></dd>
+</dl>
+
+@if (Site.Value.ShowInterestBreakdown)
+{
+    <h2>Interest Breakdown</h2>
+    <p>Federal short-term rate + @Site.Value.AddedPercent%, compounded daily.</p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">From</th>
+                <th scope="col">To</th>
+                <th scope="col">Days</th>
+                <th scope="col">Rate</th>
+                <th scope="col">Interest</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Calculator.GetPeriods(Model))
+            {
+                <tr>
+                    <td>@p.From.ToShortDateString()</td>
+                    <td>@p.To.ToShortDateString()</td>
+                    <td>@p.Days</td>
+                    <td>@p.Percent%</td>
+                    <td>@p.Interest.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (!string.IsNullOrEmpty(Model.ImageFileName))
+{
+    <h2>Pay Stub</h2>
+    <p><img src="~/uploads/@Model.ImageFileName" alt="Pay stub for @Model.EmployeeName" class="img-fluid border" style="max-height: 400px" /></p>
+}
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to Cases</a>

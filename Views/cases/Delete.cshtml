@@ -1,0 +1,21 @@
+﻿@model CurePaymentCalculator.Models.CureCase
+@{
+    ViewData["Title"] = "Delete Case";
+}
+<h1>Delete Case</h1>
+<div class="alert alert-warning">Are you sure you want to delete this case?</div>
+<dl class="row">
+    <dt class="col-sm-3">Employee Name</dt>
+    <dd class="col-sm-9">@Model.EmployeeName</dd>
+    <dt class="col-sm-3">Classification</dt>
+    <dd class="col-sm-9">@Model.Classification</dd>
+    <dt class="col-sm-3">Payday</dt>
+    <dd class="col-sm-9">@Model.Payday.ToShortDateString()</dd>
+    <dt class="col-sm-3">Underpayment</dt>
+    <dd class="col-sm-9">@Model.Underpayment.ToString("C")</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,13 @@
+﻿@inject Microsoft.Extensions.Options.IOptions<CurePaymentCalculator.Options.SiteOptions> Site
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">@Site.Value.SiteName</h1>
+    <p>Track prevailing wage underpayments and calculate the interest owed from payday to the cure payment date.</p>
+    <p>
+        <a asp-controller="Cases" asp-action="Index" class="btn btn-primary">View Cases</a>
+        <a asp-page="/Dashboard" class="btn btn-secondary">Dashboard</a>
+    </p>
+</div>
